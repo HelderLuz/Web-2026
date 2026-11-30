@@ -37,10 +37,11 @@ function armazenarLivro(livro) {
 }
 
 document.addEventListener('DOMContentLoaded', (e) => {
-    if (localStorage.getItem('livros'))
-        livros = JSON.parse(localStorage.getItem('livros'))
+    if (localStorage.getItem('livros')) {
+        let livros = JSON.parse(localStorage.getItem('livros'))
 
         for (const livro of livros) {
             adicionarLivro(livro)
         }
+    }
 })
