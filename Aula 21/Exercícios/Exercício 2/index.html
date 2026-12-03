@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1><span>Via</span>CEP</h1>
+    </header>
+    <main>
+        <form>
+            <label for="cep">cep</label>
+            <input type="number" name="cep" id="cep">
+            <button type="submit">Buscar</button>
+            <div id="erro">
+                <p><span>Erro:</span> CEP inválido!</p>
+            </div>
+        </form>
+        <section>
+            <h2>Informações</h2>
+            <div id="resultado"></div>
+        </section>
+    </main>
+</body>
+</html>
