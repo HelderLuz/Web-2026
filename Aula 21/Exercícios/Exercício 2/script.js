@@ -16,14 +16,31 @@ async function buscarCEP(cep) {
 
     try {
         const resposta = await fetch(url)
-        
-        if (resposta.ok) {
-            return await resposta.json()
+        if (!resposta.ok) {
+            return mensagemErro('CEP não encontrado')
         }
+            
+        const dados = await resposta.json()
+
+        if (dados.erro) { // API retorna um objeto com a propriedade "erro" caso o CEP não seja encontrado
+            return mensagemErro('CEP não encontrado')
+        }
+
+        return dados
     }catch(erro) {
-        mensagem.style.display = 'block'
+        mensagemErro('Erro ao buscar CEP')
     }
 
+    return null
+}
+
+function mensagemErro(erro) {
+    const mensagem = document.querySelector('#erro')
+    mensagem.querySelector('p').textContent = `Erro: ${erro}`
+    mensagem.style.display = 'block'
+    setTimeout(() => {
+        mensagem.style.display = 'none'
+    }, 3000)
     return null
 }
 
@@ -35,7 +52,7 @@ function criarCard(dados) {
     const pBairro = document.createElement('p')
     const pLogradouro = document.createElement('p')
 
-    pCidade.textContent = `Cidade ${dados.localidade}`
+    pCidade.textContent = `Cidade: ${dados.localidade}`
     pBairro.textContent = `Bairro: ${dados.bairro}`
     pLogradouro.textContent = `Logradouro: ${dados.logradouro}`
 
